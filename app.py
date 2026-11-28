@@ -32,15 +32,22 @@ def wa(message=""):
 
 def render_page():
     plans_html = ""
+    discounted = {
+        "Mensal": ("R$ 23,75", "R$ 28,50"),
+        "Trimestral": ("R$ 57,00", "R$ 61,75"),
+        "Semestral": ("R$ 95,00", "R$ 99,75"),
+        "Anual": ("R$ 152,00", "R$ 156,75"),
+    }
     for name, regular, adult, best in PLANS:
+        promo_regular, promo_adult = discounted[name]
         badge = '<span class="badge">MELHOR OFERTA</span>' if best else ""
         featured = "featured" if best else ""
-        no_adult_link = wa("Olá! Tenho interesse no plano " + name + " sem conteúdo adulto da NexPlay TV Brasil.")
-        adult_link = wa("Olá! Tenho interesse no plano " + name + " com conteúdo adulto da NexPlay TV Brasil.")
+        no_adult_link = wa("Olá! Tenho interesse no plano " + name + " sem conteúdo adulto da NexPlay TV Brasil, na promoção de Natal.")
+        adult_link = wa("Olá! Tenho interesse no plano " + name + " com conteúdo adulto da NexPlay TV Brasil, na promoção de Natal.")
         plans_html += (
-            f'<article class="plan-card {featured}" data-regular="{regular}" data-adult="{adult}">'
+            f'<article class="plan-card {featured}" data-regular="{regular}" data-adult="{adult}" data-promo-regular="{promo_regular}" data-promo-adult="{promo_adult}">'
             f'{badge}<h3>{name}</h3>'
-            f'<div class="price-row"><span class="price-label">Sem adulto</span><strong class="plan-price">{regular}</strong></div>'
+            f'<div class="price-row"><span class="price-label">Sem adulto</span><div class="price-stack"><del class="old-price">{regular}</del><strong class="plan-price">{promo_regular}</strong><span class="discount-chip">-5%</span></div></div>'
             f'<a class="plan-btn" href="{no_adult_link}" data-noadult-href="{no_adult_link}" data-adult-href="{adult_link}" target="_blank" rel="noopener">Escolher plano</a>'
             f'</article>'
         )
@@ -54,9 +61,9 @@ def render_page():
 .br-promo-strip{padding:42px 0;background:linear-gradient(100deg,#241047,#45128b 58%,#210b3b);border-top:1px solid #6635a0;border-bottom:1px solid #6635a0}.br-promo-inner{display:flex;align-items:center;justify-content:space-between;gap:24px}.br-promo-inner span{font-size:11px;letter-spacing:2px;font-weight:900;color:#d8b7ff}.br-promo-inner h2{margin:8px 0;font-size:30px;color:#fff}.br-promo-inner h2 b{color:#e4c4ff}.br-promo-inner p{margin:0;color:#d7c7e8}
 @media(max-width:700px){.br-promo-inner{align-items:flex-start;flex-direction:column}.br-promo-inner h2{font-size:25px}
 
-</style></head><body><header><div class="container nav"><a class="logo" href="#inicio" aria-label="NexPlay TV Brasil"><img src="@@LOGO" alt="NexPlay TV Brasil"></a><nav class="navlinks"><a href="#planos">Planos</a><a href="#vantagens">Vantagens</a><a href="#revendedores">Revendedores</a><a href="#faq">FAQ</a></nav><button class="lang" id="langToggle" type="button" aria-label="Idioma: português" title="Idioma: português"><span class="lang-desktop">PT</span><span class="lang-mobile" aria-hidden="true">🇧🇷</span></button></div></header><main>
+ .holiday-promo{margin:0 auto 24px;padding:20px;text-align:center;border:2px solid #ffca35;border-radius:18px;background:linear-gradient(110deg,#7b1017,#c51e26,#7b1017);box-shadow:0 0 24px #ffb00055;color:#fff}.holiday-promo strong,.holiday-promo span,.holiday-promo small{display:block}.holiday-promo strong{font-size:clamp(15px,2vw,22px);color:#ffe18a}.holiday-promo span{font-size:clamp(20px,3vw,30px);font-weight:900;margin:7px 0}.holiday-promo small{font-weight:700}.price-stack{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.old-price{color:#9eacc2;text-decoration:line-through;font-size:13px}.discount-chip{background:#20c86b;color:#06150b;border-radius:20px;padding:3px 8px;font-size:12px;font-weight:900}.plan-price{color:#36d9ff!important}</style></head><body><header><div class="container nav"><a class="logo" href="#inicio" aria-label="NexPlay TV Brasil"><img src="@@LOGO" alt="NexPlay TV Brasil"></a><nav class="navlinks"><a href="#planos">Planos</a><a href="#vantagens">Vantagens</a><a href="#revendedores">Revendedores</a><a href="#faq">FAQ</a></nav><button class="lang" id="langToggle" type="button" aria-label="Idioma: português" title="Idioma: português"><span class="lang-desktop">PT</span><span class="lang-mobile" aria-hidden="true">🇧🇷</span></button></div></header><main>
 <section class="hero" id="inicio"><div class="container hero-inner"><div><div class="kicker">NEXPLAY TV BRASIL</div><h1>Seu entretenimento.<br><span>Do seu jeito.</span></h1><p class="hero-copy"><strong>Atendimento pelo WhatsApp</strong>, planos flexíveis e opções para você conhecer a NexPlay TV Brasil.</p><div class="actions"><a class="btn primary" href="#planos">Ver planos</a><a class="btn secondary" href="@@WA" target="_blank" rel="noopener">Pedir teste grátis</a></div><div class="trust"><span>Atendimento pelo WhatsApp</span><span>Pix e cartão</span><span>Teste grátis 6h ou 12h</span></div></div><div class="hero-photo"><img src="@@PHOTO" alt="Família reunida assistindo TV"></div></div></section>
-<section class="plans" id="planos"><div class="container"><div class="section-head"><div class="eyebrow">PLANOS BRASIL</div><h2>Escolha seu plano.</h2><p>Selecione o tipo de conteúdo e escolha a duração que combina com você.</p></div><div class="content-heading">Conteúdo</div><div class="content-toggle" role="group" aria-label="Escolha o tipo de conteúdo"><button type="button" class="content-option active" data-content-mode="standard"><strong>Padrão</strong><span>Sem conteúdo adulto</span></button><button type="button" class="content-option" data-content-mode="adult"><strong>Adulto incluso</strong><span>Com conteúdo adulto</span></button></div><div class="plan-grid">@@PLANS</div></div></section>
+<section class="plans" id="planos"><div class="container"><div class="section-head"><div class="eyebrow">PLANOS BRASIL</div><h2>Escolha seu plano.</h2><p>Selecione o tipo de conteúdo e escolha a duração que combina com você.</p></div><div class="holiday-promo"><strong>🎄 PROMOÇÃO DE NATAL • FINAL DE ANO</strong><span>5% DE DESCONTO EM TODOS OS PLANOS</span><small>Oferta válida até 31/12/2026</small></div><div class="content-heading">Conteúdo</div><div class="content-toggle" role="group" aria-label="Escolha o tipo de conteúdo"><button type="button" class="content-option active" data-content-mode="standard"><strong>Padrão</strong><span>Sem conteúdo adulto</span></button><button type="button" class="content-option" data-content-mode="adult"><strong>Adulto incluso</strong><span>Com conteúdo adulto</span></button></div><div class="plan-grid">@@PLANS</div></div></section>
 <section class="trial"><div class="container"><div class="trial-box"><div class="eyebrow">TESTE GRÁTIS</div><h2>Conheça a NexPlay antes de escolher.</h2><p style="color:#9eacc2;max-width:650px;margin:0 auto 25px;line-height:1.7">Fale com nossa equipe pelo WhatsApp para consultar as condições e receber as orientações para começar.</p><a class="btn primary" href="@@WA" target="_blank" rel="noopener">Pedir teste grátis</a></div></div></section>
 <section id="revendedores"><div class="container"><div class="resellers"><div class="reseller-intro"><div class="eyebrow">REVENDEDORES</div><h2>Quer trabalhar com a NexPlay?</h2><p>Conheça as modalidades disponíveis para revendedores. Fale diretamente com nossa equipe pelo WhatsApp para receber as condições e orientações.</p><a class="btn primary" href="@@RESELL" target="_blank" rel="noopener">Falar com a equipe</a></div><div class="reseller-grid"><article class="reseller-card"><h3>Pré-pago</h3><p>Modalidade para revendedores que trabalham com créditos antecipados.</p></article><article class="reseller-card"><h3>Pós-pago</h3><p>Converse com a equipe sobre condições e funcionamento.</p></article><article class="reseller-card"><h3>Painel Mensalista</h3><p>Opção voltada para operação com painel e mensalistas.</p></article><article class="reseller-card"><h3>Painel Ilimitado</h3><p>Fale com a equipe para conhecer a modalidade.</p></article></div></div></div></section>
  <section id="faq"><div class="container"><div class="section-head"><div class="eyebrow">FAQ</div><h2>Perguntas frequentes</h2><p>Confira as respostas para as principais dúvidas sobre a NexPlay TV Brasil.</p></div><div class="faq-grid">@@FAQ</div></div></section></main>
@@ -128,7 +135,9 @@ def render_page():
       const price = card.querySelector('.plan-price');
       const label = card.querySelector('.price-label');
       const link = card.querySelector('.plan-btn');
-      if(price) price.textContent = adultIncluded ? card.dataset.adult : card.dataset.regular;
+      if(price) price.textContent = adultIncluded ? card.dataset.promoAdult : card.dataset.promoRegular;
+      const old = card.querySelector('.old-price');
+      if(old) old.textContent = adultIncluded ? card.dataset.adult : card.dataset.regular;
       if(label) label.textContent = adultIncluded ? (english?'With adult content':'Com adulto') : (english?'Without adult content':'Sem adulto');
       if(link) link.href = adultIncluded ? link.dataset.adultHref : link.dataset.noadultHref;
     });
