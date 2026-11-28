@@ -18,7 +18,7 @@ PLANS = [
     ("Anual", "R$ 160,00", "R$ 165,00", True),
 ]
 FAQ = [
-    ("Quais conteúdos estão disponíveis?", "A NetPlay reúne canais ao vivo, filmes, séries e conteúdos infantis, conforme a disponibilidade do serviço e da opção contratada."),
+    ("Quais conteúdos estão disponíveis?", "A NETPLAY TV BR reúne canais ao vivo, filmes, séries e conteúdos infantis, conforme a disponibilidade do serviço e da opção contratada."),
     ("Quantos conteúdos estão disponíveis?", "O catálogo reúne uma variedade de canais, filmes e séries e pode mudar conforme as atualizações do serviço."),
     ("Quais dispositivos são compatíveis?", "A compatibilidade pode incluir Smart TVs, TV Box, celulares, tablets e computadores, conforme o aparelho e o aplicativo utilizado."),
     ("Preciso de cartão de crédito para ativar o teste grátis?", "Entre em contato pelo WhatsApp para consultar as condições do teste e receber as instruções para começar."),
@@ -41,8 +41,8 @@ def render_page():
         promo_regular, promo_adult = discounted[name]
         badge = '<span class="badge">MELHOR OFERTA</span>' if best else ""
         featured = "featured" if best else ""
-        no_adult_link = wa("Olá! Tenho interesse no plano " + name + " sem conteúdo adulto da NetPlay TV Brasil, na promoção de Natal.")
-        adult_link = wa("Olá! Tenho interesse no plano " + name + " com conteúdo adulto da NetPlay TV Brasil, na promoção de Natal.")
+        no_adult_link = wa("Olá! Tenho interesse no plano " + name + " sem conteúdo adulto da NETPLAY TV BR, na promoção de Natal.")
+        adult_link = wa("Olá! Tenho interesse no plano " + name + " com conteúdo adulto da NETPLAY TV BR, na promoção de Natal.")
         plans_html += (
             f'<article class="plan-card {featured}" data-regular="{regular}" data-adult="{adult}" data-promo-regular="{promo_regular}" data-promo-adult="{promo_adult}">'
             f'{badge}<h3>{name}</h3>'
@@ -51,7 +51,7 @@ def render_page():
             f'</article>'
         )
     faq_html = "".join(f'<article class="faq-card"><h3>{q}</h3><p>{a}</p></article>' for q,a in FAQ)
-    page = """<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#05080f"><link rel="icon" type="image/png" href="@@FAVICON"><link rel="apple-touch-icon" href="@@FAVICON"><title>NetPlay TV Brasil - Atendimento pelo WhatsApp</title><meta name="description" content="NetPlay TV Brasil - planos em reais, opções com ou sem conteúdo adulto e atendimento pelo WhatsApp."><meta property="og:type" content="website"><meta property="og:site_name" content="NetPlay TV Brasil"><meta property="og:title" content="NetPlay TV Brasil - Atendimento pelo WhatsApp"><meta property="og:description" content="Planos em reais, opções com ou sem conteúdo adulto e atendimento pelo WhatsApp."><meta property="og:url" content="https://NetPlaytvbr.up.railway.app/"><meta property="og:image" content="https://NetPlaytvbr.up.railway.app/og-image.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="NetPlay TV Brasil - Atendimento pelo WhatsApp"><meta name="twitter:description" content="Planos em reais, opções com ou sem conteúdo adulto e atendimento pelo WhatsApp."><meta name="twitter:image" content="https://NetPlaytvbr.up.railway.app/og-image.jpg"><style>
+    page = """<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#05080f"><link rel="icon" type="image/png" href="@@FAVICON"><link rel="apple-touch-icon" href="@@FAVICON"><title>NETPLAY TV BR - Atendimento pelo WhatsApp</title><meta name="description" content="NETPLAY TV BR - planos em reais, opções com ou sem conteúdo adulto e atendimento pelo WhatsApp."><meta property="og:type" content="website"><meta property="og:site_name" content="NETPLAY TV BR"><meta property="og:title" content="NETPLAY TV BR - Atendimento pelo WhatsApp"><meta property="og:description" content="Planos em reais, opções com ou sem conteúdo adulto e atendimento pelo WhatsApp."><meta property="og:url" content="https://nexplaytvbr.up.railway.app/"><meta property="og:image" content="https://nexplaytvbr.up.railway.app/og-image.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="NETPLAY TV BR - Atendimento pelo WhatsApp"><meta name="twitter:description" content="Planos em reais, opções com ou sem conteúdo adulto e atendimento pelo WhatsApp."><meta name="twitter:image" content="https://nexplaytvbr.up.railway.app/og-image.jpg"><style>
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
 :root{--bg:#05080f;--line:#1c2940;--text:#f5f7fb;--muted:#9eacc2;--blue:#3188ff;--green:#20c86b;--max:1080px}*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,Arial,sans-serif}a{color:inherit;text-decoration:none}.container{width:min(var(--max),calc(100% - 40px));margin:auto}header{position:sticky;top:0;z-index:20;background:rgba(5,8,15,.93);backdrop-filter:blur(12px);border-bottom:1px solid rgba(255,255,255,.07)}.nav{height:96px;display:flex;align-items:center}.logo{width:96px;height:82px;background:#02050a;display:flex;align-items:center;justify-content:center;overflow:hidden}.logo img{width:88px;height:78px;object-fit:contain;display:block}.navlinks{display:flex;gap:32px;align-items:center;margin-left:auto;margin-right:34px}.navlinks a{font-size:14px;font-weight:700;color:#d9dfeb}.lang{border:1px solid #293448;border-radius:28px;padding:12px 17px;font-size:13px;font-weight:700;background:transparent;color:#f5f7fb;cursor:pointer}.lang-mobile{display:none}.lang-desktop{display:inline}.hero{min-height:665px;background:radial-gradient(circle at 72% 48%,#0d1d3b 0,rgba(8,17,38,.8) 27%,transparent 55%),linear-gradient(135deg,#05080f,#081126)}.hero-inner{min-height:665px;display:grid;grid-template-columns:1.12fr .88fr;gap:55px;align-items:center}.kicker{font-size:12px;letter-spacing:3px;color:#3693ff;font-weight:800;margin-bottom:24px}h1{font-size:78px;line-height:.99;letter-spacing:-4px;margin:0 0 24px;font-weight:800}h1 span{color:#3d91ff}.hero-copy{max-width:610px;color:#9eacc2;font-size:17px;line-height:1.7}.hero-copy strong{color:#fff}.actions{display:flex;gap:12px;margin-top:28px}.btn{display:inline-flex;align-items:center;justify-content:center;padding:14px 21px;border-radius:11px;font-weight:800;font-size:14px}.primary{background:#3988ff;color:#fff}.secondary{border:1px solid #263247;background:rgba(255,255,255,.02)}.trust{display:flex;gap:24px;margin-top:31px;flex-wrap:wrap;color:#a9b7cb;font-size:12px}.trust span:before{content:"✓";color:#49a0ff;margin-right:7px}.hero-photo{border-radius:25px;overflow:hidden;border:1px solid #2372d7;box-shadow:0 25px 70px rgba(0,0,0,.38)}.hero-photo img{display:block;width:100%;aspect-ratio:1.37/1;object-fit:cover}section{padding:90px 0}.section-head{text-align:center;margin-bottom:40px}.eyebrow{color:#3c92ff;font-size:12px;letter-spacing:2.5px;font-weight:800}h2{font-size:42px;letter-spacing:-2px;margin:12px 0}.section-head p{color:var(--muted);max-width:650px;margin:auto;line-height:1.7}.features{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.feature{background:linear-gradient(180deg,#0c1424,#09101c);border:1px solid var(--line);border-radius:18px;padding:28px}.num{font-size:12px;color:#3d91ff;font-weight:800}.feature h3{margin:22px 0 10px;font-size:20px}.feature p{margin:0;color:var(--muted);line-height:1.7}.plans{background:#070c15}.plan-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:16px}.content-heading{font-size:18px;font-weight:800;margin:0 0 12px}.content-toggle{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:8px;border-radius:18px;background:#111a2b;margin-bottom:26px}.content-option{min-height:82px;border:1px solid transparent;border-radius:13px;padding:14px;background:transparent;color:#9eacc2;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;font:inherit}.content-option strong{font-size:17px;color:inherit}.content-option span{font-size:13px}.content-option.active{background:#172742;border-color:#3988ff;color:#fff}.plan-card{position:relative;background:#0b1220;border:1px solid var(--line);border-radius:18px;padding:24px}.plan-card.featured{border-color:#3188ff;box-shadow:0 0 0 1px rgba(49,136,255,.2)}.badge{position:absolute;top:14px;right:14px;background:#3188ff;color:#fff;border-radius:999px;padding:6px 9px;font-size:9px;font-weight:800}.plan-card h3{font-size:21px;margin:3px 0 25px}.price-row{display:flex;justify-content:space-between;gap:15px;border-top:1px solid #1c2940;padding:15px 0;color:#9eacc2;font-size:13px}.price-row strong{color:#fff;font-size:16px}.plan-btn{display:flex;justify-content:center;margin-top:12px;padding:12px;border-radius:10px;background:#1d2c45;font-weight:800;font-size:13px}.trial{background:linear-gradient(135deg,#0a1730,#071021);text-align:center}.trial-box{border:1px solid #203657;border-radius:22px;padding:52px 25px}.resellers{display:grid;grid-template-columns:1fr 1fr;gap:18px}.reseller-intro{background:#0a111e;border:1px solid var(--line);border-radius:20px;padding:32px}.reseller-intro h2{font-size:34px}.reseller-intro p{color:var(--muted);line-height:1.75}.reseller-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.reseller-card{border:1px solid var(--line);background:#0a111e;border-radius:16px;padding:24px}.reseller-card h3{margin:0 0 8px}.reseller-card p{margin:0;color:var(--muted);font-size:13px;line-height:1.6}.faq-grid{display:grid;grid-template-columns:1fr 1fr;gap:15px}.faq-card{border:1px solid var(--line);background:#0a111e;border-radius:16px;padding:24px}.faq-card h3{font-size:16px;line-height:1.45;margin:0 0 12px}.faq-card p{font-size:14px;color:var(--muted);line-height:1.7;margin:0}footer{border-top:1px solid rgba(255,255,255,.07);padding:35px 0;color:#8390a5;font-size:12px}.footer-inner{display:grid;grid-template-columns:1fr 1.6fr 1fr;align-items:center;gap:20px}.footer-logo{width:66px;height:66px;background:#02050a;display:flex;align-items:center;justify-content:center;overflow:hidden}.footer-logo img{width:62px;height:62px;object-fit:contain;display:block}.footer-copy{text-align:center;color:#8390a5}.footer-wa{text-align:right;color:#8ea7cc}.footer-wa:hover{color:#fff}.whatsapp{position:fixed;right:22px;bottom:22px;width:58px;height:58px;border-radius:50%;background:var(--green);display:flex;align-items:center;justify-content:center;z-index:30;box-shadow:0 12px 30px rgba(0,0,0,.4)}.whatsapp svg{width:29px;height:29px;fill:white}@media(max-width:900px){.navlinks{gap:15px;margin-right:15px}.navlinks a:nth-child(3){display:none}.hero-inner{grid-template-columns:1fr;padding:70px 0}.hero{min-height:auto}h1{font-size:58px}.hero-photo{max-width:650px;margin:auto}.features,.plan-grid{grid-template-columns:1fr 1fr}.resellers{grid-template-columns:1fr}}@media(max-width:620px){.container{width:min(var(--max),calc(100% - 26px))}.nav{height:78px}.logo{width:62px;height:62px}.navlinks{display:none}.lang{margin-left:auto;width:48px;height:44px;padding:0;font-size:24px;display:flex;align-items:center;justify-content:center}.lang-desktop{display:none}.lang-mobile{display:inline}h1{font-size:46px;letter-spacing:-2.5px}.hero-copy{font-size:15px}.actions{flex-direction:column}.btn{width:100%}section{padding:68px 0}h2{font-size:34px}.features,.plan-grid,.faq-grid,.reseller-grid{grid-template-columns:1fr}.content-toggle{gap:5px;padding:5px}.content-option{padding:12px 7px}.content-option strong{font-size:15px}.content-option span{font-size:12px}.footer-inner{grid-template-columns:1fr;justify-items:center}.footer-copy{text-align:center}.footer-wa{text-align:center}}
 
@@ -88,46 +88,155 @@ def render_page():
 .extra-screens{display:grid;grid-template-columns:1fr;gap:0}
 .screen-prices{margin-top:6px}
 .screens-note b{color:#f4ff8c}
-</style></head><body><header><div class="container nav"><a class="logo" href="#inicio" aria-label="NetPlay TV Brasil"><img src="@@LOGO" alt="NetPlay TV Brasil"></a><nav class="navlinks"><a href="#planos">Planos</a><a href="#vantagens">Vantagens</a><a href="#revendedores">Revendedores</a><a href="#faq">FAQ</a></nav><button class="lang" id="langToggle" type="button" aria-label="Idioma: português" title="Idioma: português"><span class="lang-desktop">PT</span><span class="lang-mobile" aria-hidden="true">🇧🇷</span></button></div></header><main>
-<section class="hero" id="inicio"><div class="container hero-inner"><div><div class="kicker">NetPlay TV BRASIL</div><h1>Seu entretenimento.<br><span>Do seu jeito.</span></h1><p class="hero-copy"><strong>Atendimento pelo WhatsApp</strong>, planos flexíveis e opções para você conhecer a NetPlay TV Brasil.</p><div class="actions"><a class="btn primary" href="#planos">Ver planos</a><a class="btn secondary" href="@@WA" target="_blank" rel="noopener">Pedir teste grátis</a></div><div class="trust"><span>Atendimento pelo WhatsApp</span><span>Pix e cartão</span><span>Teste grátis 6h ou 12h</span></div></div><div class="hero-photo"><img src="@@PHOTO" alt="Família reunida assistindo TV"></div></div></section>
+
+/* NETPLAY TV BR — acabamento moderno mantendo a identidade azul e escura */
+:root{
+  --blue:#388bff;
+  --line:rgba(92,151,225,.22);
+}
+body{
+  background:
+    radial-gradient(ellipse at 78% 0%,rgba(35,91,177,.12),transparent 34%),
+    var(--bg);
+  letter-spacing:.005em;
+}
+header{
+  background:rgba(5,8,15,.86);
+  border-bottom-color:rgba(65,137,255,.14);
+  box-shadow:0 8px 30px rgba(0,0,0,.12);
+}
+.nav{min-height:78px}
+.logo img{
+  display:block;
+  max-height:58px;
+  width:auto;
+  object-fit:contain;
+  filter:drop-shadow(0 4px 14px rgba(25,139,255,.13));
+  transition:transform .22s ease,filter .22s ease;
+}
+.logo:hover img{transform:translateY(-1px);filter:drop-shadow(0 5px 18px rgba(25,139,255,.25))}
+.navlinks a{transition:color .2s ease}
+.navlinks a:hover{color:#62b7ff}
+.kicker,.eyebrow{
+  color:#5ca7ff;
+  font-weight:850;
+  letter-spacing:2.4px;
+}
+.hero{position:relative;overflow:hidden}
+.hero:before{
+  content:"";
+  position:absolute;
+  width:420px;height:420px;
+  right:8%;top:-210px;
+  border-radius:50%;
+  background:radial-gradient(circle,rgba(37,119,255,.14),transparent 68%);
+  pointer-events:none;
+}
+.hero-inner{position:relative;z-index:1}
+.hero h1{
+  letter-spacing:-.045em;
+  line-height:1.02;
+  text-wrap:balance;
+}
+.hero h1 span{
+  background:linear-gradient(100deg,#f7faff 4%,#75bdff 58%,#2786ff);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.hero-copy{max-width:560px;line-height:1.8;color:#bdcbe0}
+.hero-photo img{
+  border:1px solid rgba(85,160,255,.22);
+  box-shadow:0 24px 65px rgba(0,0,0,.35),0 0 30px rgba(30,127,255,.08);
+}
+.btn,.plan-btn{
+  border-radius:13px;
+  font-weight:800;
+  letter-spacing:.01em;
+  transition:transform .2s ease,filter .2s ease,box-shadow .2s ease;
+}
+.btn:hover,.plan-btn:hover{transform:translateY(-2px)}
+.btn.primary{
+  box-shadow:0 8px 24px rgba(49,136,255,.22);
+}
+.section-head h2,.trial-box h2,.reseller-intro h2{
+  letter-spacing:-.025em;
+}
+.plan-card{
+  border-radius:20px;
+  backdrop-filter:blur(8px);
+}
+.plan-card.featured{
+  box-shadow:0 12px 36px rgba(49,136,255,.13),inset 0 1px 0 rgba(255,255,255,.04);
+}
+.content-option{
+  border-radius:14px;
+  transition:border-color .2s ease,background .2s ease,transform .2s ease;
+}
+.content-option:hover{transform:translateY(-1px)}
+.faq-card,.reseller-card{
+  border:1px solid rgba(91,145,211,.17);
+  border-radius:16px;
+  background:linear-gradient(145deg,rgba(17,29,48,.9),rgba(8,14,24,.94));
+  transition:transform .2s ease,border-color .2s ease;
+}
+.faq-card:hover,.reseller-card:hover{
+  transform:translateY(-2px);
+  border-color:rgba(64,145,255,.4);
+}
+footer{border-top:1px solid rgba(65,137,255,.14)}
+.whatsapp{
+  box-shadow:0 8px 26px rgba(32,200,107,.22);
+  transition:transform .2s ease,box-shadow .2s ease;
+}
+.whatsapp:hover{transform:translateY(-3px);box-shadow:0 12px 32px rgba(32,200,107,.32)}
+@media(max-width:700px){
+  .nav{min-height:68px}
+  .hero h1{letter-spacing:-.035em}
+  .hero-photo img{border-radius:20px}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{scroll-behavior:auto!important;transition:none!important}
+}
+
+</style></head><body><header><div class="container nav"><a class="logo" href="#inicio" aria-label="NETPLAY TV BR"><img src="@@LOGO" alt="NETPLAY TV BR"></a><nav class="navlinks"><a href="#planos">Planos</a><a href="#vantagens">Vantagens</a><a href="#revendedores">Revendedores</a><a href="#faq">FAQ</a></nav><button class="lang" id="langToggle" type="button" aria-label="Idioma: português" title="Idioma: português"><span class="lang-desktop">PT</span><span class="lang-mobile" aria-hidden="true">🇧🇷</span></button></div></header><main>
+<section class="hero" id="inicio"><div class="container hero-inner"><div><div class="kicker">NETPLAY TV BR</div><h1>Seu entretenimento.<br><span>Do seu jeito.</span></h1><p class="hero-copy"><strong>Atendimento pelo WhatsApp</strong>, planos flexíveis e opções para você conhecer a NETPLAY TV BR.</p><div class="actions"><a class="btn primary" href="#planos">Ver planos</a><a class="btn secondary" href="@@WA" target="_blank" rel="noopener">Pedir teste grátis</a></div><div class="trust"><span>Atendimento pelo WhatsApp</span><span>Pix e cartão</span><span>Teste grátis 6h ou 12h</span></div></div><div class="hero-photo"><img src="@@PHOTO" alt="Família reunida assistindo TV"></div></div></section>
 <section class="plans" id="planos"><div class="container"><div class="section-head"><div class="eyebrow">PLANOS BRASIL</div><h2>Escolha seu plano.</h2><p>Selecione o tipo de conteúdo e escolha a duração que combina com você.</p></div><div class="holiday-promo"><div class="holiday-topline">✨ OFERTA ESPECIAL • NATAL 2026 ✨</div><div class="holiday-main">PROMOÇÃO DE NATAL <span>FINAL DE ANO</span></div><div class="holiday-discount"><b>5%</b> DE DESCONTO EM TODOS OS PLANOS</div><div class="holiday-deadline">🎁 Válida somente até <strong>31/12/2026</strong></div></div><div class="content-heading">Conteúdo</div><div class="content-toggle" role="group" aria-label="Escolha o tipo de conteúdo"><button type="button" class="content-option active" data-content-mode="standard"><strong>Padrão</strong><span>Sem conteúdo adulto</span></button><button type="button" class="content-option" data-content-mode="adult"><strong>Adulto incluso</strong><span>Com conteúdo adulto</span></button></div><div class="plan-grid">@@PLANS</div>
-<div class="extra-screens"><div class="screens-title"><span class="screen-icon">▣</span><div><small>MAIS LIBERDADE PARA ASSISTIR</small><h3>Telas adicionais</h3><p>Use sua NetPlay em até 4 telas simultâneas.</p></div></div><div class="screen-prices"><div class="screen-price"><span>＋ 1 tela</span><strong>R$ 5,00</strong></div><div class="screen-price"><span>＋ 2 telas</span><strong>R$ 10,00</strong></div><div class="screen-price"><span>＋ 3 telas</span><strong>R$ 15,00</strong></div></div><div class="screens-note">✓ A partir do plano trimestral, pague somente <b>1 vez</b> a taxa de telas adicionais.</div></div>
+<div class="extra-screens"><div class="screens-title"><span class="screen-icon">▣</span><div><small>MAIS LIBERDADE PARA ASSISTIR</small><h3>Telas adicionais</h3><p>Use sua NETPLAY TV BR em até 4 telas simultâneas.</p></div></div><div class="screen-prices"><div class="screen-price"><span>＋ 1 tela</span><strong>R$ 5,00</strong></div><div class="screen-price"><span>＋ 2 telas</span><strong>R$ 10,00</strong></div><div class="screen-price"><span>＋ 3 telas</span><strong>R$ 15,00</strong></div></div><div class="screens-note">✓ A partir do plano trimestral, pague somente <b>1 vez</b> a taxa de telas adicionais.</div></div>
 </div></section>
-<section class="trial"><div class="container"><div class="trial-box"><div class="eyebrow">TESTE GRÁTIS</div><h2>Conheça a NetPlay antes de escolher.</h2><p style="color:#9eacc2;max-width:650px;margin:0 auto 25px;line-height:1.7">Fale com nossa equipe pelo WhatsApp para consultar as condições e receber as orientações para começar.</p><a class="btn primary" href="@@WA" target="_blank" rel="noopener">Pedir teste grátis</a></div></div></section>
-<section id="revendedores"><div class="container"><div class="resellers"><div class="reseller-intro"><div class="eyebrow">REVENDEDORES</div><h2>Quer trabalhar com a NetPlay?</h2><p>Conheça as modalidades disponíveis para revendedores. Fale diretamente com nossa equipe pelo WhatsApp para receber as condições e orientações.</p><a class="btn primary" href="@@RESELL" target="_blank" rel="noopener">Falar com a equipe</a></div><div class="reseller-grid"><article class="reseller-card"><h3>Pré-pago</h3><p>Modalidade para revendedores que trabalham com créditos antecipados.</p></article><article class="reseller-card"><h3>Pós-pago</h3><p>Converse com a equipe sobre condições e funcionamento.</p></article><article class="reseller-card"><h3>Painel Mensalista</h3><p>Opção voltada para operação com painel e mensalistas.</p></article><article class="reseller-card"><h3>Painel Ilimitado</h3><p>Fale com a equipe para conhecer a modalidade.</p></article></div></div></div></section>
- <section id="faq"><div class="container"><div class="section-head"><div class="eyebrow">FAQ</div><h2>Perguntas frequentes</h2><p>Confira as respostas para as principais dúvidas sobre a NetPlay TV Brasil.</p></div><div class="faq-grid">@@FAQ</div></div></section></main>
-<footer><div class="container footer-inner"><div class="footer-logo"><img src="@@LOGO" alt="NetPlay TV Brasil"></div><div class="footer-copy">© 2026 NetPlay TV Brasil. Todos os direitos reservados.</div><a class="footer-wa" href="@@WA" target="_blank" rel="noopener">WhatsApp: +55 13 98881-7584</a></div></footer><a class="whatsapp" href="@@WA" target="_blank" rel="noopener" aria-label="WhatsApp NetPlay TV Brasil"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3.2A12.8 12.8 0 0 0 5 22.5L3.3 28.7l6.4-1.7A12.8 12.8 0 1 0 16 3.2Zm0 23.3c-2 0-4-.6-5.6-1.7l-.4-.3-3.8 1 1-3.7-.3-.4a10.4 10.4 0 1 1 9.1 5.1Zm5.7-7.8c-.3-.2-1.8-.9-2.1-1-.3-.1-.5-.2-.7.2-.2.3-.8 1-.9 1.2-.2.2-.3.3-.6.1-.3-.2-1.2-.4-2.3-1.4-.9-.8-1.4-1.8-1.6-2.1-.2-.3 0-.5.1-.7l.5-.6c.1-.2.2-.4.3-.6.1-.2 0-.4 0-.6 0-.2-.7-1.7-1-2.3-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.1 1.1-1.1 2.6s1.1 3 1.3 3.2c.2.2 2.1 3.3 5.2 4.6.7.3 1.3.5 1.7.6.7.2 1.8-.7 2.1-1.4.3-.7.3-1.3.2-1.4-.1-.2-.3-.3-.6-.4Z"/></svg></a><script>
+<section class="trial"><div class="container"><div class="trial-box"><div class="eyebrow">TESTE GRÁTIS</div><h2>Conheça a NETPLAY TV BR antes de escolher.</h2><p style="color:#9eacc2;max-width:650px;margin:0 auto 25px;line-height:1.7">Fale com nossa equipe pelo WhatsApp para consultar as condições e receber as orientações para começar.</p><a class="btn primary" href="@@WA" target="_blank" rel="noopener">Pedir teste grátis</a></div></div></section>
+<section id="revendedores"><div class="container"><div class="resellers"><div class="reseller-intro"><div class="eyebrow">REVENDEDORES</div><h2>Quer trabalhar com a NETPLAY TV BR?</h2><p>Conheça as modalidades disponíveis para revendedores. Fale diretamente com nossa equipe pelo WhatsApp para receber as condições e orientações.</p><a class="btn primary" href="@@RESELL" target="_blank" rel="noopener">Falar com a equipe</a></div><div class="reseller-grid"><article class="reseller-card"><h3>Pré-pago</h3><p>Modalidade para revendedores que trabalham com créditos antecipados.</p></article><article class="reseller-card"><h3>Pós-pago</h3><p>Converse com a equipe sobre condições e funcionamento.</p></article><article class="reseller-card"><h3>Painel Mensalista</h3><p>Opção voltada para operação com painel e mensalistas.</p></article><article class="reseller-card"><h3>Painel Ilimitado</h3><p>Fale com a equipe para conhecer a modalidade.</p></article></div></div></div></section>
+ <section id="faq"><div class="container"><div class="section-head"><div class="eyebrow">FAQ</div><h2>Perguntas frequentes</h2><p>Confira as respostas para as principais dúvidas sobre a NETPLAY TV BR.</p></div><div class="faq-grid">@@FAQ</div></div></section></main>
+<footer><div class="container footer-inner"><div class="footer-logo"><img src="@@LOGO" alt="NETPLAY TV BR"></div><div class="footer-copy">© 2026 NETPLAY TV BR. Todos os direitos reservados.</div><a class="footer-wa" href="@@WA" target="_blank" rel="noopener">WhatsApp: +55 13 98881-7584</a></div></footer><a class="whatsapp" href="@@WA" target="_blank" rel="noopener" aria-label="WhatsApp NETPLAY TV BR"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3.2A12.8 12.8 0 0 0 5 22.5L3.3 28.7l6.4-1.7A12.8 12.8 0 1 0 16 3.2Zm0 23.3c-2 0-4-.6-5.6-1.7l-.4-.3-3.8 1 1-3.7-.3-.4a10.4 10.4 0 1 1 9.1 5.1Zm5.7-7.8c-.3-.2-1.8-.9-2.1-1-.3-.1-.5-.2-.7.2-.2.3-.8 1-.9 1.2-.2.2-.3.3-.6.1-.3-.2-1.2-.4-2.3-1.4-.9-.8-1.4-1.8-1.6-2.1-.2-.3 0-.5.1-.7l.5-.6c.1-.2.2-.4.3-.6.1-.2 0-.4 0-.6 0-.2-.7-1.7-1-2.3-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.1 1.1-1.1 2.6s1.1 3 1.3 3.2c.2.2 2.1 3.3 5.2 4.6.7.3 1.3.5 1.7.6.7.2 1.8-.7 2.1-1.4.3-.7.3-1.3.2-1.4-.1-.2-.3-.3-.6-.4Z"/></svg></a><script>
 (function(){
   const ptToEn = {
     "Planos":"Plans","Vantagens":"Benefits","Revendedores":"Resellers","FAQ":"FAQ",
     "Seu entretenimento.":"Your entertainment.","Do seu jeito.":"Your way.",
     "Atendimento pelo WhatsApp":"WhatsApp support",
-    "Atendimento pelo WhatsApp, planos flexíveis e opções para você conhecer a NetPlay TV Brasil.":"WhatsApp support, flexible plans and options to learn about NetPlay TV Brazil.",
-    "planos flexíveis e opções para você conhecer a NetPlay TV Brasil.":"flexible plans and options to learn about NetPlay TV Brazil.",
+    "Atendimento pelo WhatsApp, planos flexíveis e opções para você conhecer a NETPLAY TV BR.":"WhatsApp support, flexible plans and options to learn about NETPLAY TV BR.",
+    "planos flexíveis e opções para você conhecer a NETPLAY TV BR.":"flexible plans and options to learn about NETPLAY TV BR.",
     "Ver planos":"View plans","Pedir teste grátis":"Request free trial","Pix e cartão":"Pix and card","Teste grátis 6h ou 12h":"6 or 12-hour free trial",
     "Atendimento pensado para brasileiros e falantes de português que estão no Brasil.":"Support for customers throughout Brazil.",
-    "POR QUE NetPlay?":"WHY NetPlay?","Uma experiência simples e direta.":"A simple and straightforward experience.",
-    "Feita para quem está no Brasil e quer conhecer as opções da NetPlay com atendimento pelo WhatsApp.":"Made for customers in Brazil who want to explore NetPlay options with WhatsApp support.",
+    "POR QUE NETPLAY TV BR?":"WHY NETPLAY TV BR?","Uma experiência simples e direta.":"A simple and straightforward experience.",
+    "Feita para quem está no Brasil e quer conhecer as opções da NETPLAY TV BR com atendimento pelo WhatsApp.":"Made for customers in Brazil who want to explore NETPLAY TV BR options with WhatsApp support.",
     "Planos flexíveis":"Flexible plans","Escolha entre planos mensais, trimestrais, semestrais ou anuais, com opções com ou sem conteúdo adulto.":"Choose from monthly, quarterly, semiannual or annual plans, with or without adult content.",
     "Teste grátis":"Free trial","Consulte pelo WhatsApp as condições de teste antes de escolher o seu plano.":"Contact us on WhatsApp to check trial conditions before choosing your plan.","Consulte pelo WhatsApp as condições de teste antes de escolher o seu plano.":"Contact us on WhatsApp to check trial conditions before choosing your plan.",
     "PLANOS BRASIL":"BRAZIL PLANS","Escolha seu plano.":"Choose your plan.","Selecione o tipo de conteúdo e escolha a duração que combina com você.":"Select the content type and choose the duration that suits you.",
     "Conteúdo":"Content","Padrão":"Standard","Sem conteúdo adulto":"Without adult content","Adulto incluso":"Adult content included","Com conteúdo adulto":"With adult content",
     "15 dias":"15 days","Mensal":"Monthly","Trimestral":"Quarterly","Semestral":"Semiannual","Anual":"Annual",
-    "MELHOR OFERTA":"BEST OFFER","Escolher plano":"Choose plan","TESTE GRÁTIS":"FREE TRIAL","Conheça a NetPlay antes de escolher.":"Experience NetPlay before choosing.",
-    "REVENDEDORES":"RESELLERS","Quer trabalhar com a NetPlay?":"Want to work with NetPlay?",
+    "MELHOR OFERTA":"BEST OFFER","Escolher plano":"Choose plan","TESTE GRÁTIS":"FREE TRIAL","Conheça a NETPLAY TV BR antes de escolher.":"Experience NETPLAY TV BR before choosing.",
+    "REVENDEDORES":"RESELLERS","Quer trabalhar com a NETPLAY TV BR?":"Want to work with NETPLAY TV BR?",
     "Conheça as modalidades disponíveis para revendedores. Fale diretamente com nossa equipe pelo WhatsApp para receber as condições e orientações.":"Learn about the available reseller options. Contact our team on WhatsApp for terms and guidance.",
     "Falar com a equipe":"Contact our team","Pré-pago":"Prepaid","Modalidade para revendedores que trabalham com créditos antecipados.":"Option for resellers who work with prepaid credits.",
     "Pós-pago":"Postpaid","Converse com a equipe sobre condições e funcionamento.":"Talk to our team about terms and how it works.",
     "Painel Mensalista":"Monthly Panel","Opção voltada para operação com painel e mensalistas.":"Option designed for panel operation and monthly customers.",
     "Painel Ilimitado":"Unlimited Panel","Fale com a equipe para conhecer a modalidade.":"Contact our team to learn about this option.",
-    "Perguntas frequentes":"Frequently asked questions","Confira as respostas para as principais dúvidas sobre a NetPlay TV Brasil.":"Answers to common questions about NetPlay TV Brazil.",
-    "Quais conteúdos estão disponíveis?":"What content is available?","A NetPlay reúne canais ao vivo, filmes, séries e conteúdos infantis, conforme a disponibilidade do serviço e da opção contratada.":"NetPlay includes live channels, movies, series and children's content, subject to service and plan availability.",
+    "Perguntas frequentes":"Frequently asked questions","Confira as respostas para as principais dúvidas sobre a NETPLAY TV BR.":"Answers to common questions about NETPLAY TV BR.",
+    "Quais conteúdos estão disponíveis?":"What content is available?","A NETPLAY TV BR reúne canais ao vivo, filmes, séries e conteúdos infantis, conforme a disponibilidade do serviço e da opção contratada.":"NETPLAY TV BR includes live channels, movies, series and children's content, subject to service and plan availability.",
     "Quantos conteúdos estão disponíveis?":"How much content is available?","O catálogo reúne uma variedade de canais, filmes e séries e pode mudar conforme as atualizações do serviço.":"The catalog includes a variety of channels, movies and series and may change as the service is updated.",
     "Quais dispositivos são compatíveis?":"Which devices are compatible?","A compatibilidade pode incluir Smart TVs, TV Box, celulares, tablets e computadores, conforme o aparelho e o aplicativo utilizado.":"Compatibility may include Smart TVs, TV boxes, phones, tablets and computers, depending on the device and app.",
     "Preciso de cartão de crédito para ativar o teste grátis?":"Do I need a credit card to activate a free trial?","Entre em contato pelo WhatsApp para consultar as condições do teste e receber as instruções para começar.":"Contact us on WhatsApp to check trial conditions and receive instructions to get started.",
     "Como funciona o teste grátis?":"How does the free trial work?","Fale com nossa equipe pelo WhatsApp para verificar a disponibilidade e receber as orientações para testar o serviço.":"Contact our team on WhatsApp to check availability and receive instructions for trying the service.",
     "O que está incluso nos planos?":"What is included in the plans?","Cada plano dá acesso à modalidade escolhida, com ou sem conteúdo adulto. Consulte nossa equipe se precisar de ajuda para escolher.":"Each plan provides access to the selected option, with or without adult content. Contact our team if you need help choosing.",
-    "© 2026 NetPlay TV Brasil. Todos os direitos reservados.":"© 2026 NetPlay TV Brazil. All rights reserved.","WhatsApp: +55 13 98881-7584":"WhatsApp: +55 13 98881-7584"
+    "© 2026 NETPLAY TV BR. Todos os direitos reservados.":"© 2026 NETPLAY TV BR. All rights reserved.","WhatsApp: +55 13 98881-7584":"WhatsApp: +55 13 98881-7584"
   };
   const enToPt = Object.fromEntries(Object.entries(ptToEn).map(([k,v])=>[v,k]));
   let english = false;
@@ -188,7 +297,7 @@ def render_page():
 })();
 </script></body></html>"""
     page = page.replace("@@PHOTO", FAMILY_PHOTO).replace("@@LOGO", USA_LOGO).replace("@@FAVICON", USA_FAVICON).replace("@@WA", BR_WHATSAPP_URL)
-    page = page.replace("@@RESELL", wa("Olá! Quero saber sobre o programa de revendedores NetPlay TV Brasil."))
+    page = page.replace("@@RESELL", wa("Olá! Quero saber sobre o programa de revendedores NETPLAY TV BR."))
     page = page.replace("@@PLANS", plans_html).replace("@@FAQ", faq_html)
     return page
 
@@ -209,7 +318,7 @@ def home():
 
 @app.route("/health")
 def health():
-    return jsonify({"status":"ok","service":"NetPlay TV Brasil"})
+    return jsonify({"status":"ok","service":"NETPLAY TV BR"})
 
 @app.route("/api/catalog")
 def catalog():
