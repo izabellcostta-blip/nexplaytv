@@ -43,7 +43,7 @@ FAQ = [
 def wa(message=""):
     return BR_WHATSAPP_URL + (("?text=" + quote(message)) if message else "")
 
-def render_page():
+def render_page(pagina="inicio"):
     plans_html = ""
     discounted = {
         "Mensal": ("R$ 23,75", "R$ 28,50"),
@@ -89,7 +89,7 @@ def render_page():
 .price-stack .discount-chip{display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto}
 .price-row{align-items:flex-start}
 .price-label{line-height:1.35}.old-price{font-size:12px;white-space:nowrap}.plan-price{font-size:clamp(20px,2vw,27px)!important;font-weight:900;white-space:nowrap}.discount-chip{font-size:11px;padding:4px 7px}.plan-btn{margin-top:12px;background:linear-gradient(100deg,#24436e,#1b2d49);border:1px solid #2d4567;transition:filter .2s}.plan-btn:hover{filter:brightness(1.25)}
-.extra-screens{margin:30px 0 4px;padding:24px;border:1px solid #2b5e9c;border-radius:22px;background:radial-gradient(ellipse at 10% 0%,#148bff20,transparent 45%),linear-gradient(120deg,#0b1728,#07101c);box-shadow:0 0 25px #087dff14}.screens-title{display:flex;align-items:center;gap:15px;margin-bottom:18px}.screen-icon{display:grid;place-items:center;width:54px;height:48px;border:2px solid #21cfff;border-radius:12px;color:#38dfff;font-size:27px;box-shadow:0 0 15px #00cfff35}.screens-title small{color:#54dfff;font-size:10px;letter-spacing:1.6px;font-weight:900}.screens-title h3{margin:3px 0;font-size:25px}.screens-title p{margin:0;color:#a9bbd4;font-size:13px}.screen-prices{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.screen-price{padding:15px;text-align:center;border:1px solid #21456b;border-radius:14px;background:#0c1b2d}.screen-price span{display:block;color:#c4d4e9;font-size:13px;font-weight:700}.screen-price strong{display:block;margin-top:5px;color:#3ce2ff;font-size:clamp(20px,3vw,28px);font-weight:900}.screens-note{margin-top:15px;padding:11px;text-align:center;border-radius:10px;background:#1d2a12;color:#e7f8a5;font-size:13px}
+.extra-screens{margin:30px 0 4px;padding:24px;border:1px solid #2b5e9c;border-radius:22px;background:radial-gradient(ellipse at 10% 0%,#148bff20,transparent 45%),linear-gradient(120deg,#0b1728,#07101c);box-shadow:0 0 25px #087dff14}.screens-title{display:flex;align-items:center;gap:15px;margin-bottom:18px}.screen-icon{display:grid;place-items:center;width:54px;height:48px;border:2px solid #21cfff;border-radius:12px;color:#38dfff;font-size:27px;box-shadow:0 0 15px #00cfff35}.screens-title small{color:#54dfff;font-size:10px;letter-spacing:1.6px;font-weight:900}.screens-title h3{margin:3px 0;font-size:25px}.screens-title p{margin:0;color:#a9bbd4;font-size:13px}.screen-prices{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}@media(max-width:700px){.screen-prices{grid-template-columns:repeat(2,1fr)}}.screen-price{padding:15px;text-align:center;border:1px solid #21456b;border-radius:14px;background:#0c1b2d}.screen-price span{display:block;color:#c4d4e9;font-size:13px;font-weight:700}.screen-price strong{display:block;margin-top:5px;color:#3ce2ff;font-size:clamp(20px,3vw,28px);font-weight:900}.screens-note{margin-top:15px;padding:11px;text-align:center;border-radius:10px;background:#1d2a12;color:#e7f8a5;font-size:13px}
 @media(max-width:850px){.plan-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:540px){.plan-grid{grid-template-columns:1fr 1fr;gap:10px}.plan-card{padding:17px 12px}.plan-card h3{font-size:19px} .price-stack{display:flex;gap:7px;align-items:center;flex-wrap:wrap}.old-price,.plan-price,.discount-chip{grid-column:auto;grid-row:auto}.plan-price{font-size:22px!important}.extra-screens{padding:17px}.screen-prices{gap:7px}.screen-price{padding:12px 5px}.screen-price span{font-size:11px}.holiday-promo{padding:20px 10px}.holiday-promo:before,.holiday-promo:after{display:none}}
  
@@ -216,10 +216,10 @@ footer{border-top:1px solid rgba(65,137,255,.14)}
 .calc{background:#0a111e;border:1px solid var(--line);border-radius:20px;padding:32px}.calc label{display:block;color:var(--muted);font-size:13px;margin:16px 0 6px}.calc input,.calc select{width:100%;padding:13px;border-radius:10px;border:1px solid #293448;background:#111a2b;color:#fff;font:inherit}.calc-out{margin-top:22px;background:#172742;border-radius:14px;padding:20px;font-size:17px;line-height:1.7}.calc-out strong{color:#7db4ff}
 .game-row{display:flex;justify-content:space-between;gap:14px;padding:13px 4px;border-bottom:1px solid #1c2940;font-size:14px}.game-row b{color:#7db4ff;white-space:nowrap}
 @media(max-width:900px){.vid-grid{grid-template-columns:1fr 1fr}}@media(max-width:620px){.vid-grid{grid-template-columns:1fr}}
-</style></head><body><header><div class="container nav"><a class="logo" href="#inicio" aria-label="NETPLAY TV BR"><img src="@@LOGO" alt="NETPLAY TV BR"></a><nav class="navlinks"><a href="#planos">Planos</a><a href="#vantagens">Vantagens</a><a href="#revendedores">Revendedores</a><a href="#guia">Guia do Revendedor</a><a href="#app">App</a><a href="#faq">FAQ</a></nav><button class="lang" id="langToggle" type="button" aria-label="Idioma: português" title="Idioma: português"><span class="lang-desktop">PT</span><span class="lang-mobile" aria-hidden="true">🇧🇷</span></button></div></header><main>
-<section class="hero" id="inicio"><div class="container hero-inner"><div><div class="kicker">NETPLAY TV BR</div><h1>Seu entretenimento.<br><span>Do seu jeito.</span></h1><p class="hero-copy"><strong>Atendimento pelo WhatsApp</strong>, planos flexíveis e opções para você conhecer a NETPLAY TV BR.</p><div class="actions"><a class="btn primary" href="#planos">Ver planos</a><a class="btn secondary" href="@@WA" target="_blank" rel="noopener">Pedir teste grátis</a><a class="btn secondary" href="/netplay-tv.apk">Baixar o app atualizado</a></div><div class="trust"><span>Atendimento pelo WhatsApp</span><span>Pix e cartão</span><span>Teste grátis de até 6h</span></div></div><div class="hero-photo"><img src="@@PHOTO" alt="Família reunida assistindo TV"></div></div></section>
+.game-channel{font-weight:900;color:#fff;background:rgba(49,136,255,.18);border:1px solid rgba(92,171,255,.45);padding:3px 10px;border-radius:999px;white-space:nowrap}.game-info{display:flex;flex-direction:column;gap:5px}.game-meta{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.navlinks a.active{color:#62b7ff;font-weight:800}@media(max-width:900px){.navlinks{gap:14px;font-size:13px}}@media(max-width:700px){.navlinks{display:flex;flex-wrap:wrap;justify-content:center}}</style></head><body><header><div class="container nav"><a class="logo" href="/" aria-label="NETPLAY TV BR"><img src="@@LOGO" alt="NETPLAY TV BR"></a><nav class="navlinks"><a href="/" data-page="inicio">Início</a><a href="/planos" data-page="planos">Planos</a><a href="/como-baixar" data-page="como-baixar">Como Baixar</a><a href="/revendedor" data-page="revendedor">Revendedor</a><a href="/jogos-do-dia" data-page="jogos-do-dia">Jogos do Dia</a><a href="/faq" data-page="faq">FAQ</a></nav><button class="lang" id="langToggle" type="button" aria-label="Idioma: português" title="Idioma: português"><span class="lang-desktop">PT</span><span class="lang-mobile" aria-hidden="true">🇧🇷</span></button></div></header><main>
+<section class="hero" id="inicio"><div class="container hero-inner"><div><div class="kicker">NETPLAY TV BR</div><h1>Seu entretenimento.<br><span>Do seu jeito.</span></h1><p class="hero-copy"><strong>Atendimento pelo WhatsApp</strong>, planos flexíveis e opções para você conhecer a NETPLAY TV BR.</p><div class="actions"><a class="btn primary" href="/planos">Ver planos</a><a class="btn secondary" href="@@WA" target="_blank" rel="noopener">Pedir teste grátis</a><a class="btn secondary" href="/netplay-tv.apk">Baixar o app atualizado</a></div><div class="trust"><span>Atendimento pelo WhatsApp</span><span>Pix e cartão</span><span>Teste grátis de até 6h</span></div></div><div class="hero-photo"><img src="@@PHOTO" alt="Família reunida assistindo TV"></div></div></section>
 <section class="plans" id="planos"><div class="container"><div class="section-head"><div class="eyebrow">PLANOS BRASIL</div><h2>Escolha seu plano.</h2><p>Selecione o tipo de conteúdo e escolha a duração que combina com você.</p></div><div class="holiday-promo"><div class="holiday-topline">✨ OFERTA ESPECIAL • NATAL 2026 ✨</div><div class="holiday-main">PROMOÇÃO DE NATAL <span>FINAL DE ANO</span></div><div class="holiday-discount"><b>5%</b> DE DESCONTO EM TODOS OS PLANOS</div><div class="holiday-deadline">🎁 Válida somente até <strong>31/12/2026</strong></div></div><div class="content-heading">Conteúdo</div><div class="content-toggle" role="group" aria-label="Escolha o tipo de conteúdo"><button type="button" class="content-option active" data-content-mode="standard"><strong>Padrão</strong><span>Sem conteúdo adulto</span></button><button type="button" class="content-option" data-content-mode="adult"><strong>Adulto incluso</strong><span>Com conteúdo adulto</span></button></div><div class="plan-grid">@@PLANS</div>
-<div class="extra-screens"><div class="screens-title"><span class="screen-icon">▣</span><div><small>MAIS LIBERDADE PARA ASSISTIR</small><h3>Telas adicionais</h3><p>Use sua NETPLAY TV BR em até 4 telas simultâneas.</p></div></div><div class="screen-prices"><div class="screen-price"><span>＋ 1 tela</span><strong>R$ 5,00</strong></div><div class="screen-price"><span>＋ 2 telas</span><strong>R$ 10,00</strong></div><div class="screen-price"><span>＋ 3 telas</span><strong>R$ 15,00</strong></div></div><div class="screens-note">✓ A partir do plano trimestral, pague somente <b>1 vez</b> a taxa de telas adicionais.</div></div>
+<div class="extra-screens"><div class="screens-title"><span class="screen-icon">▣</span><div><small>MAIS LIBERDADE PARA ASSISTIR</small><h3>Telas adicionais</h3><p>Adicione até 5 telas extras ao seu plano.</p></div></div><div class="screen-prices"><div class="screen-price"><span>＋ 1 tela</span><strong>R$ 5,00</strong></div><div class="screen-price"><span>＋ 2 telas</span><strong>R$ 10,00</strong></div><div class="screen-price"><span>＋ 3 telas</span><strong>R$ 15,00</strong></div><div class="screen-price"><span>＋ 4 telas</span><strong>R$ 25,00</strong></div><div class="screen-price"><span>＋ 5 telas</span><strong>R$ 30,00</strong></div></div><div class="screens-note">✓ A partir do plano trimestral, pague somente <b>1 vez</b> a taxa de telas adicionais.</div></div>
 </div></section>
 <section class="trial"><div class="container"><div class="trial-box"><div class="eyebrow">TESTE GRÁTIS</div><h2>Conheça a NETPLAY TV BR antes de escolher.</h2><p style="color:#9eacc2;max-width:650px;margin:0 auto 25px;line-height:1.7">Fale com nossa equipe pelo WhatsApp para consultar as condições e receber as orientações para começar.</p><a class="btn primary" href="@@WA" target="_blank" rel="noopener">Pedir teste grátis</a></div></div></section>
 <section id="revendedores"><div class="container"><div class="section-head"><div class="eyebrow">SEJA REVENDEDOR</div><h2>Planos para revender.</h2><p>Escolha o plano, teste grátis e comece a vender com suporte, Guia do Revendedor e acompanhamento. Aplicativo com a sua logo é oferecido no fechamento.</p></div><div class="reseller-grid" style="grid-template-columns:repeat(3,1fr)">
@@ -333,11 +333,47 @@ footer{border-top:1px solid rgba(65,137,255,.14)}
 })();
 
 (function(){var c=document.getElementById('calcClientes'),p=document.getElementById('calcPreco'),pl=document.getElementById('calcPlano'),o=document.getElementById('calcOut');if(!c)return;function f(){var n=+c.value||0,v=+p.value||0,custo=+pl.value,rec=n*v,lucro=rec-custo;o.innerHTML='Você recebe <strong>R$ '+rec.toFixed(2).replace('.',',')+'</strong> por mês dos seus clientes.<br>Pagando o plano de R$ '+custo+',00, sobra <strong>R$ '+lucro.toFixed(2).replace('.',',')+'</strong> de lucro por mês.'}[c,p,pl].forEach(function(e){e.addEventListener('input',f)});f()})();
-(function(){var lista=document.getElementById('jogosLista'),data=document.getElementById('jogosData');if(!lista)return;var hoje=new Date(),d=hoje.getFullYear()+String(hoje.getMonth()+1).padStart(2,'0')+String(hoje.getDate()).padStart(2,'0');data.textContent='Jogos de '+hoje.toLocaleDateString('pt-BR')+', horário de Brasília.';fetch('https://site.api.espn.com/apis/site/v2/sports/soccer/all/scoreboard?dates='+d).then(function(r){return r.json()}).then(function(j){var ev=(j.events||[]).slice(0,30);if(!ev.length){lista.innerHTML='<p style="color:#9eacc2">Sem jogos listados para hoje. Chama no WhatsApp que a gente te passa a grade.</p>';return}lista.innerHTML=ev.map(function(e){var h=new Date(e.date).toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit',timeZone:'America/Sao_Paulo'});var nome=e.name||'';return '<div class="game-row"><span>'+nome+'</span><b>'+h+'</b></div>'}).join('')}).catch(function(){lista.innerHTML='<p style="color:#9eacc2">Não consegui carregar agora. Chama no WhatsApp que a gente te passa os jogos de hoje.</p>'})})();
+(function(){var lista=document.getElementById('jogosLista'),data=document.getElementById('jogosData');if(!lista)return;var hoje=new Date(),d=hoje.getFullYear()+String(hoje.getMonth()+1).padStart(2,'0')+String(hoje.getDate()).padStart(2,'0');data.textContent='Jogos de '+hoje.toLocaleDateString('pt-BR')+', horário de Brasília. O canal de cada jogo está em negrito.';function canais(e){var nomes=[],comp=(e.competitions&&e.competitions[0])||{};(comp.geoBroadcasts||[]).forEach(function(g){var n=g.media&&(g.media.shortName||g.media.name);if(n&&nomes.indexOf(n)<0)nomes.push(n)});(comp.broadcasts||[]).forEach(function(b){(b.names||[]).forEach(function(n){if(n&&nomes.indexOf(n)<0)nomes.push(n)})});return nomes}fetch('https://site.api.espn.com/apis/site/v2/sports/soccer/all/scoreboard?dates='+d).then(function(r){return r.json()}).then(function(j){var ev=(j.events||[]).slice(0,30);if(!ev.length){lista.innerHTML='<p style="color:#9eacc2">Sem jogos listados para hoje. Chama no WhatsApp que a gente te passa a grade.</p>';return}lista.innerHTML=ev.map(function(e){var h=new Date(e.date).toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit',timeZone:'America/Sao_Paulo'});var nome=e.name||'';var c=canais(e);var canal=c.length?c.join(' / '):'Canal a confirmar';return '<div class="game-row"><span class="game-info"><span>'+nome+'</span><span class="game-meta"><strong class="game-channel">'+canal+'</strong></span></span><b>'+h+'</b></div>'}).join('')}).catch(function(){lista.innerHTML='<p style="color:#9eacc2">Não consegui carregar agora. Chama no WhatsApp que a gente te passa os jogos de hoje.</p>'})})();
 </script></body></html>"""
     page = page.replace("@@PHOTO", FAMILY_PHOTO).replace("@@LOGO", USA_LOGO).replace("@@FAVICON", USA_FAVICON).replace("@@WA", BR_WHATSAPP_URL)
     page = page.replace("@@RESELL", wa("Olá! Quero saber sobre o programa de revendedores NETPLAY TV BR."))
     page = page.replace("@@PLANS", plans_html).replace("@@FAQ", faq_html)
+    # Páginas separadas: monta cada rota só com as seções dela,
+    # mantendo cabeçalho, menu, rodapé, WhatsApp flutuante e scripts.
+    import re as _re
+    _titulos = {
+        "inicio": "NETPLAY TV BR - Atendimento pelo WhatsApp",
+        "planos": "Planos - NETPLAY TV BR",
+        "como-baixar": "Como Baixar - NETPLAY TV BR",
+        "revendedor": "Seja Revendedor - NETPLAY TV BR",
+        "jogos-do-dia": "Jogos do Dia - NETPLAY TV BR",
+        "faq": "Perguntas Frequentes - NETPLAY TV BR",
+    }
+    _secoes_pagina = {
+        "inicio": ["inicio", "trial"],
+        "planos": ["planos", "trial"],
+        "como-baixar": ["app"],
+        "revendedor": ["revendedores", "token-franquia", "guia"],
+        "jogos-do-dia": ["jogos"],
+        "faq": ["faq"],
+    }
+    if pagina not in _secoes_pagina:
+        pagina = "inicio"
+    _main = _re.search(r"<main>(.*)</main>", page, _re.S)
+    if _main:
+        _corpo = _main.group(1)
+        _partes = _re.split(r"(?=<section[ >])", _corpo)
+        _por_id = {}
+        for _parte in _partes:
+            _m = _re.search(r'<section[^>]*\bid="([^"]+)"', _parte)
+            if _m:
+                _por_id[_m.group(1)] = _parte
+            elif 'class="trial"' in _parte:
+                _por_id["trial"] = _parte
+        _novo_corpo = "".join(_por_id.get(_s, "") for _s in _secoes_pagina[pagina])
+        page = page[:_main.start(1)] + _novo_corpo + page[_main.end(1):]
+    page = _re.sub(r"<title>.*?</title>", "<title>" + _titulos[pagina] + "</title>", page, count=1)
+    page = page.replace('data-page="' + pagina + '"', 'data-page="' + pagina + '" class="active" aria-current="page"')
     return page
 
 
@@ -372,7 +408,27 @@ def og_image():
 
 @app.route("/")
 def home():
-    return Response(render_page(), mimetype="text/html")
+    return Response(render_page("inicio"), mimetype="text/html")
+
+@app.route("/planos")
+def pagina_planos():
+    return Response(render_page("planos"), mimetype="text/html")
+
+@app.route("/como-baixar")
+def pagina_como_baixar():
+    return Response(render_page("como-baixar"), mimetype="text/html")
+
+@app.route("/revendedor")
+def pagina_revendedor():
+    return Response(render_page("revendedor"), mimetype="text/html")
+
+@app.route("/jogos-do-dia")
+def pagina_jogos():
+    return Response(render_page("jogos-do-dia"), mimetype="text/html")
+
+@app.route("/faq")
+def pagina_faq():
+    return Response(render_page("faq"), mimetype="text/html")
 
 @app.route("/netplay-tv.apk")
 def download_apk():
